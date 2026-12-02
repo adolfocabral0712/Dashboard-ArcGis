@@ -148,12 +148,6 @@ button:hover {
     transform: translateY(-1px);
 }
 
-
-
-
-
-
-
 .main-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -262,7 +256,7 @@ tfoot td {
 }
 
 @media (max-width: 1180px) {
-.main-grid, .bottom-grid { grid-template-columns: 1fr; }
+    .main-grid, .bottom-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 760px) {
@@ -270,17 +264,15 @@ tfoot td {
     .header { flex-direction: column; }
     .filters { grid-template-columns: 1fr; }
     .actions { align-items: stretch; }
-.chart-card { min-height: 330px; }
+    .chart-card { min-height: 330px; }
     .chart-wrap { height: 250px; }
 }
 
 @media (max-width: 470px) {
-.footer { flex-direction: column; }
+    .footer { flex-direction: column; }
 }
 
-/* ============================================================
-   DISEÑO RESPONSIVE PARA CELULAR
-   ============================================================ */
+/* DISEÑO RESPONSIVE PARA CELULAR */
 @media (max-width: 760px) {
     html, body {
         width: 100%;
@@ -437,10 +429,7 @@ tfoot td {
     }
 }
 
-
-/* ============================================================
-   TABLA COMPACTA
-   ============================================================ */
+/* TABLA COMPACTA */
 .table-wrap table {
     width: max-content;
     min-width: 100%;
@@ -546,26 +535,92 @@ tfoot td {
     }
 }
 
-
-.estado-detalle{margin-top:14px;overflow:hidden;border:1px solid var(--border);border-radius:10px;background:rgba(7,17,31,.35)}
-.estado-detalle-head,.estado-detalle-row,.estado-detalle-total{display:grid;grid-template-columns:minmax(90px,1fr) 120px 70px;align-items:center;gap:8px}
-.estado-detalle-head{padding:9px 12px;background:#0b192a;color:#cbd5e1;font-size:10px;font-weight:800;text-transform:uppercase}
-.estado-detalle-row{padding:9px 12px;border-top:1px solid rgba(148,163,184,.10);font-size:11px}
-.estado-detalle-total{padding:10px 12px;border-top:1px solid var(--border);background:#0b192a;font-size:11px;font-weight:800}
-.estado-detalle-head span:nth-child(n+2),.estado-detalle-row span:nth-child(n+2),.estado-detalle-total span:nth-child(n+2){text-align:right}
-.estado-detalle-nombre{display:flex;align-items:center;gap:8px;font-weight:700}
-.estado-detalle-punto{width:8px;height:8px;flex:0 0 8px;border-radius:50%}
-@media(max-width:760px){
-.estado-detalle{margin-top:9px}
-.estado-detalle-head,.estado-detalle-row,.estado-detalle-total{grid-template-columns:minmax(70px,1fr) 85px 48px;gap:5px}
-.estado-detalle-head{padding:7px 8px;font-size:8px}
-.estado-detalle-row,.estado-detalle-total{padding:7px 8px;font-size:9px}
+/* DETALLE DE ESTADOS */
+.estado-detalle {
+    margin-top: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: rgba(7,17,31,.35);
 }
 
+.estado-detalle-head,
+.estado-detalle-row,
+.estado-detalle-total {
+    display: grid;
+    grid-template-columns: minmax(90px,1fr) 120px 70px;
+    align-items: center;
+    gap: 8px;
+}
 
-/* ============================================================
-   LISTADO A LA IZQUIERDA DEL GRÁFICO CIRCULAR
-   ============================================================ */
+.estado-detalle-head {
+    padding: 9px 12px;
+    background: #0b192a;
+    color: #cbd5e1;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.estado-detalle-row {
+    padding: 9px 12px;
+    border-top: 1px solid rgba(148,163,184,.10);
+    font-size: 11px;
+}
+
+.estado-detalle-total {
+    padding: 10px 12px;
+    border-top: 1px solid var(--border);
+    background: #0b192a;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.estado-detalle-head span:nth-child(n+2),
+.estado-detalle-row span:nth-child(n+2),
+.estado-detalle-total span:nth-child(n+2) {
+    text-align: right;
+}
+
+.estado-detalle-nombre {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.estado-detalle-punto {
+    width: 8px;
+    height: 8px;
+    flex: 0 0 8px;
+    border-radius: 50%;
+}
+
+@media (max-width: 760px) {
+    .estado-detalle {
+        margin-top: 9px;
+    }
+
+    .estado-detalle-head,
+    .estado-detalle-row,
+    .estado-detalle-total {
+        grid-template-columns: minmax(70px,1fr) 85px 48px;
+        gap: 5px;
+    }
+
+    .estado-detalle-head {
+        padding: 7px 8px;
+        font-size: 8px;
+    }
+
+    .estado-detalle-row,
+    .estado-detalle-total {
+        padding: 7px 8px;
+        font-size: 9px;
+    }
+}
+
+/* LISTADO A LA IZQUIERDA DEL GRÁFICO CIRCULAR */
 .estado-layout {
     display: grid;
     grid-template-columns: minmax(280px, .8fr) minmax(320px, 1.2fr);
@@ -608,10 +663,7 @@ tfoot td {
     }
 }
 
-
-/* ============================================================
-   TARJETA AVANCE CARGA
-   ============================================================ */
+/* TARJETA AVANCE CARGA */
 .avance-carga-wrap {
     display: block;
     width: 100%;
@@ -667,10 +719,7 @@ tfoot td {
     }
 }
 
-
-/* ============================================================
-   ALINEACIÓN DE TABLA PREDIO
-   ============================================================ */
+/* ALINEACIÓN DE TABLAS */
 .table-wrap th:nth-child(n+2),
 .table-wrap td:nth-child(n+2) {
     text-align: center !important;
@@ -681,10 +730,7 @@ tfoot td {
     text-align: left !important;
 }
 
-
-/* ============================================================
-   AJUSTE COLUMNA PREDIO Y SEPARACIÓN ENTRE BLOQUES
-   ============================================================ */
+/* AJUSTE DE COLUMNAS Y SEPARACIÓN ENTRE BLOQUES */
 .table-card {
     margin-bottom: 16px;
 }
@@ -718,10 +764,7 @@ tfoot td {
     }
 }
 
-
-/* ============================================================
-   TABLA SIN DESPLAZAMIENTO VERTICAL
-   ============================================================ */
+/* TABLA SIN DESPLAZAMIENTO VERTICAL */
 .table-wrap {
     max-height: none !important;
     overflow-y: visible !important;
@@ -744,14 +787,18 @@ tfoot td {
     }
 }
 
-/* Enlaces para filtrar por predio desde la tabla. */
+/* ENLACES PARA FILTRAR POR PREDIO */
 .predio-link {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;
 }
-.predio-link:hover { color: var(--text); }
+
+.predio-link:hover {
+    color: var(--text);
+}
+
 .predio-link:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
@@ -762,11 +809,13 @@ tfoot td {
 
 <body>
 <main class="dashboard">
+
     <header class="header">
         <div class="title-wrap">
             <h1>Dashboard ArcGIS</h1>
             <p>Resumen de existencias por predio, especie y estado</p>
         </div>
+
         <div id="status" class="status">
             <span class="status-dot"></span>
             <span id="statusText">Cargando datos…</span>
@@ -776,14 +825,22 @@ tfoot td {
     <section class="panel filters">
         <div class="filter">
             <label for="predioFilter">Predio</label>
-            <select id="predioFilter"><option value="">Todos</option></select>
+            <select id="predioFilter">
+                <option value="">Todos</option>
+            </select>
         </div>
+
         <div class="filter">
             <label for="especieFilter">Especie</label>
-            <select id="especieFilter"><option value="">Todas</option></select>
+            <select id="especieFilter">
+                <option value="">Todas</option>
+            </select>
         </div>
+
         <div class="actions">
-            <button id="clearFilters" type="button">Quitar filtros</button>
+            <button id="clearFilters" type="button">
+                Quitar filtros
+            </button>
         </div>
     </section>
 
@@ -791,15 +848,18 @@ tfoot td {
         <article class="panel avance-carga-card">
             <div class="avance-carga-label">AVANCE CARGA</div>
             <div id="avanceCargaValor" class="avance-carga-valor">0,0%</div>
-            <div id="avanceCargaDetalle" class="avance-carga-detalle">Total 0,00 / Planta 0,00</div>
+            <div id="avanceCargaDetalle" class="avance-carga-detalle">
+                Total 0,00 / Planta 0,00
+            </div>
         </article>
     </section>
 
-<section class="panel table-card">
+    <section class="panel table-card">
         <div class="card-head">
             <h2>PREDIO</h2>
             <span id="tableCount">0 registros</span>
         </div>
+
         <div class="table-wrap">
             <table>
                 <thead>
@@ -820,20 +880,27 @@ tfoot td {
         </div>
     </section>
 
-
     <section class="main-grid">
-<article class="panel chart-card">
+        <article class="panel chart-card">
             <div class="card-head">
                 <h2>AVANCE COSECHA</h2>
                 <span>Participación porcentual</span>
             </div>
+
             <div class="estado-layout">
                 <div class="estado-detalle">
                     <div class="estado-detalle-head">
-                        <span>Estado</span><span>MCS</span><span>%</span>
+                        <span>Estado</span>
+                        <span>MCS</span>
+                        <span>%</span>
                     </div>
+
                     <div id="estadoDetalleBody"></div>
-                    <div id="estadoDetalleTotal" class="estado-detalle-total"></div>
+
+                    <div
+                        id="estadoDetalleTotal"
+                        class="estado-detalle-total">
+                    </div>
                 </div>
 
                 <div class="chart-wrap estado-chart-wrap">
@@ -849,13 +916,54 @@ tfoot td {
                 <h2>Stock MMA por especie</h2>
                 <span>Sumatoria de la columna MMA</span>
             </div>
-            <div class="chart-wrap"><canvas id="especieChart"></canvas></div>
-        </article>
-</section>
 
-<div class="footer">
+            <div class="chart-wrap">
+                <canvas id="especieChart"></canvas>
+            </div>
+        </article>
+    </section>
+
+    <!-- TABLA NUEVA: SOLO MCS_HA VACÍOS -->
+    <section
+        class="panel table-card"
+        aria-labelledby="missingTitle">
+
+        <div class="card-head">
+            <h2 id="missingTitle">MCS_HA VACÍOS</h2>
+            <span id="missingCount">Cargando…</span>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>FARMGDB</th>
+                        <th>CMPT</th>
+                        <th>ESTADO</th>
+                        <th>MCS_HA</th>
+                    </tr>
+                </thead>
+
+                <tbody id="missingBody">
+                    <tr>
+                        <td colspan="4" class="empty">
+                            Cargando datos de ArcGIS…
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p style="color:var(--muted);font-size:11px">
+            Todos los registros de ArcGIS con MCS_HA vacío.
+            Este listado es independiente de los filtros superiores.
+        </p>
+    </section>
+
+    <div class="footer">
         <span id="updatedAt">Última lectura: —</span>
     </div>
+
 </main>
 
 <script>
@@ -876,8 +984,15 @@ const nf0 = new Intl.NumberFormat("es-UY", {
 });
 
 function parseNumber(value) {
-    if (value === null || value === undefined || value === "") return 0;
-    if (typeof value === "number") return Number.isFinite(value) ? value : 0;
+    if (
+        value === null ||
+        value === undefined ||
+        value === ""
+    ) return 0;
+
+    if (typeof value === "number") {
+        return Number.isFinite(value) ? value : 0;
+    }
 
     let text = String(value).trim().replace(/\s/g, "");
 
@@ -888,13 +1003,20 @@ function parseNumber(value) {
     }
 
     const parsed = Number(text);
+
     return Number.isFinite(parsed) ? parsed : 0;
 }
 
 function normalize(row) {
     return {
-        predio: String(row.predio ?? row.PREDIO ?? "").trim(),
-        especie: String(row.producto ?? row.especie ?? row.ESPECIE ?? "").trim(),
+        predio: String(
+            row.predio ?? row.PREDIO ?? ""
+        ).trim(),
+
+        especie: String(
+            row.producto ?? row.especie ?? row.ESPECIE ?? ""
+        ).trim(),
+
         mma: parseNumber(row.mma),
         suelo: parseNumber(row.suelo),
         pie: parseNumber(row.pie),
@@ -915,9 +1037,13 @@ function fillSelect(id, values, allLabel) {
 
     select.innerHTML =
         `<option value="">${allLabel}</option>` +
-        values.map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+        values.map(v =>
+            `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`
+        ).join("");
 
-    if (values.includes(selected)) select.value = selected;
+    if (values.includes(selected)) {
+        select.value = selected;
+    }
 }
 
 function escapeHtml(value) {
@@ -955,40 +1081,63 @@ function refreshDependentFilters() {
         !currentPredio || r.predio === currentPredio
     );
 
-    fillSelect("predioFilter", uniqueSorted(forPredio.map(r => r.predio)), "Todos");
-    fillSelect("especieFilter", uniqueSorted(forEspecie.map(r => r.especie)), "Todas");
+    fillSelect(
+        "predioFilter",
+        uniqueSorted(forPredio.map(r => r.predio)),
+        "Todos"
+    );
+
+    fillSelect(
+        "especieFilter",
+        uniqueSorted(forEspecie.map(r => r.especie)),
+        "Todas"
+    );
 }
 
 const baseChartOptions = {
     responsive: true,
     maintainAspectRatio: false,
-    interaction: { mode: "nearest", axis: "xy", intersect: false },
+
+    interaction: {
+        mode: "nearest",
+        axis: "xy",
+        intersect: false
+    },
+
     animation: false,
+
     hover: {
         mode: "nearest",
         intersect: false
     },
+
     plugins: {
         legend: {
             labels: {
                 color: "#cbd5e1",
                 boxWidth: window.innerWidth <= 760 ? 8 : 12,
                 boxHeight: window.innerWidth <= 760 ? 8 : 12,
-                font: { size: window.innerWidth <= 760 ? 9 : 12 },
+                font: {
+                    size: window.innerWidth <= 760 ? 9 : 12
+                },
                 usePointStyle: true,
                 pointStyle: "circle"
             }
         },
+
         tooltip: {
             enabled: true,
             mode: "nearest",
             intersect: false,
             animation: false,
+
             callbacks: {
-                label: ctx => `${ctx.dataset.label || ctx.label}: ${nf2.format(ctx.raw)}`
+                label: ctx =>
+                    `${ctx.dataset.label || ctx.label}: ${nf2.format(ctx.raw)}`
             }
         }
     },
+
     scales: {
         x: {
             ticks: {
@@ -996,27 +1145,47 @@ const baseChartOptions = {
                 maxRotation: 35,
                 minRotation: 0,
                 autoSkip: false,
-                font: { size: window.innerWidth <= 760 ? 9 : 12 }
+                font: {
+                    size: window.innerWidth <= 760 ? 9 : 12
+                }
             },
-            grid: { color: "rgba(148,163,184,.08)" }
+
+            grid: {
+                color: "rgba(148,163,184,.08)"
+            }
         },
+
         y: {
             beginAtZero: true,
+
             ticks: {
                 color: "#94a3b8",
                 callback: value => nf0.format(value)
             },
-            grid: { color: "rgba(148,163,184,.10)" }
+
+            grid: {
+                color: "rgba(148,163,184,.10)"
+            }
         }
     }
 };
 
 function chartColors(count) {
     const palette = [
-        "#38bdf8", "#22c55e", "#f59e0b", "#a78bfa",
-        "#fb7185", "#2dd4bf", "#60a5fa", "#f97316"
+        "#38bdf8",
+        "#22c55e",
+        "#f59e0b",
+        "#a78bfa",
+        "#fb7185",
+        "#2dd4bf",
+        "#60a5fa",
+        "#f97316"
     ];
-    return Array.from({ length: count }, (_, i) => palette[i % palette.length]);
+
+    return Array.from(
+        { length: count },
+        (_, i) => palette[i % palette.length]
+    );
 }
 
 function destroyCharts() {
@@ -1028,20 +1197,34 @@ function destroyCharts() {
 function renderEstadoDetalle(items) {
     const body = $("estadoDetalleBody");
     const totalBox = $("estadoDetalleTotal");
-    const total = items.reduce((acc, item) => acc + item[1], 0);
+
+    const total = items.reduce(
+        (acc, item) => acc + item[1],
+        0
+    );
+
     const colors = chartColors(items.length);
 
     body.innerHTML = items.map((item, index) => {
-        const porcentaje = total ? (item[1] / total) * 100 : 0;
+        const porcentaje = total
+            ? (item[1] / total) * 100
+            : 0;
 
         return `
             <div class="estado-detalle-row">
                 <span class="estado-detalle-nombre">
-                    <span class="estado-detalle-punto" style="background:${colors[index]}"></span>
+                    <span
+                        class="estado-detalle-punto"
+                        style="background:${colors[index]}">
+                    </span>
                     ${escapeHtml(item[0])}
                 </span>
+
                 <span>${nf2.format(item[1])}</span>
-                <span>${porcentaje.toFixed(1).replace(".", ",")}%</span>
+
+                <span>
+                    ${porcentaje.toFixed(1).replace(".", ",")}%
+                </span>
             </div>
         `;
     }).join("");
@@ -1053,9 +1236,9 @@ function renderEstadoDetalle(items) {
     ` : "";
 }
 
-
 const valorFinBarraPlugin = {
     id: "valorFinBarra",
+
     afterDatasetsDraw(chart) {
         if (chart.canvas.id !== "especieChart") return;
 
@@ -1063,6 +1246,7 @@ const valorFinBarraPlugin = {
         const meta = chart.getDatasetMeta(0);
 
         ctx.save();
+
         ctx.fillStyle = "#ffffff";
         ctx.font = "12px Inter, Segoe UI, Arial, sans-serif";
         ctx.textAlign = "left";
@@ -1070,10 +1254,9 @@ const valorFinBarraPlugin = {
 
         meta.data.forEach((bar, index) => {
             const value = chart.data.datasets[0].data[index];
-            const texto = nf2.format(value);
 
             ctx.fillText(
-                texto,
+                nf2.format(value),
                 bar.x + 8,
                 bar.y
             );
@@ -1085,68 +1268,132 @@ const valorFinBarraPlugin = {
 
 const valoresAnilloPlugin = {
     id: "valoresAnillo",
+
     afterDatasetsDraw(chart) {
         if (chart.canvas.id !== "estadoChart") return;
 
         const { ctx } = chart;
         const meta = chart.getDatasetMeta(0);
+
         ctx.save();
+
         ctx.font = "bold 11px Inter, Segoe UI, Arial, sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
 
-        // Distribuir las etiquetas a ambos lados evita superposiciones
-        // incluso cuando hay segmentos con valores muy pequeños.
-        const lados = { izquierdo: [], derecho: [] };
+        const lados = {
+            izquierdo: [],
+            derecho: []
+        };
+
         meta.data.forEach((arc, index) => {
             if (!chart.getDataVisibility(index)) return;
+
             const value = chart.data.datasets[0].data[index];
+
             if (!(value > 0)) return;
+
             const angle = (arc.startAngle + arc.endAngle) / 2;
             const derecha = Math.cos(angle) >= 0;
             const radius = arc.outerRadius;
+
             const item = {
-                arc, angle, radius,
+                arc,
+                angle,
+                radius,
                 texto: nf2.format(value),
                 y: arc.y + Math.sin(angle) * (radius + 12)
             };
+
             lados[derecha ? "derecho" : "izquierdo"].push(item);
         });
 
         Object.entries(lados).forEach(([lado, items]) => {
             items.sort((a, b) => a.y - b.y);
+
             const top = chart.chartArea.top + 10;
             const bottom = chart.chartArea.bottom - 10;
             const gap = 20;
+
             items.forEach((item, index) => {
-                item.y = Math.max(top, item.y, index ? items[index - 1].y + gap : top);
+                item.y = Math.max(
+                    top,
+                    item.y,
+                    index ? items[index - 1].y + gap : top
+                );
             });
+
             for (let i = items.length - 1; i >= 0; i--) {
-                items[i].y = Math.min(items[i].y, i === items.length - 1 ? bottom : items[i + 1].y - gap);
+                items[i].y = Math.min(
+                    items[i].y,
+                    i === items.length - 1
+                        ? bottom
+                        : items[i + 1].y - gap
+                );
             }
+
             items.forEach(item => {
                 const derecha = lado === "derecho";
-                const width = ctx.measureText(item.texto).width + 10;
+
+                const width =
+                    ctx.measureText(item.texto).width + 10;
+
                 const x = derecha
-                    ? Math.min(chart.width - width / 2 - 3, item.arc.x + item.radius + width / 2 + 8)
-                    : Math.max(width / 2 + 3, item.arc.x - item.radius - width / 2 - 8);
+                    ? Math.min(
+                        chart.width - width / 2 - 3,
+                        item.arc.x + item.radius + width / 2 + 8
+                    )
+                    : Math.max(
+                        width / 2 + 3,
+                        item.arc.x - item.radius - width / 2 - 8
+                    );
+
                 ctx.strokeStyle = "#cbd5e1";
                 ctx.lineWidth = 1;
+
                 ctx.beginPath();
-                ctx.moveTo(item.arc.x + Math.cos(item.angle) * item.radius, item.arc.y + Math.sin(item.angle) * item.radius);
-                ctx.lineTo(x + (derecha ? -width / 2 : width / 2), item.y);
+
+                ctx.moveTo(
+                    item.arc.x +
+                        Math.cos(item.angle) * item.radius,
+                    item.arc.y +
+                        Math.sin(item.angle) * item.radius
+                );
+
+                ctx.lineTo(
+                    x + (derecha ? -width / 2 : width / 2),
+                    item.y
+                );
+
                 ctx.stroke();
+
                 ctx.fillStyle = "#0b192a";
-                ctx.fillRect(x - width / 2, item.y - 9, width, 18);
+
+                ctx.fillRect(
+                    x - width / 2,
+                    item.y - 9,
+                    width,
+                    18
+                );
+
                 ctx.fillStyle = "#ffffff";
-                ctx.fillText(item.texto, x, item.y);
+
+                ctx.fillText(
+                    item.texto,
+                    x,
+                    item.y
+                );
             });
         });
+
         ctx.restore();
     }
 };
 
-Chart.register(valorFinBarraPlugin, valoresAnilloPlugin);
+Chart.register(
+    valorFinBarraPlugin,
+    valoresAnilloPlugin
+);
 
 function renderCharts(rows) {
     destroyCharts();
@@ -1162,8 +1409,10 @@ function renderCharts(rows) {
 
     estadoChart = new Chart($("estadoChart"), {
         type: "doughnut",
+
         data: {
             labels: estados.map(x => x[0]),
+
             datasets: [{
                 data: estados.map(x => x[1]),
                 backgroundColor: chartColors(estados.length),
@@ -1172,27 +1421,58 @@ function renderCharts(rows) {
                 hoverOffset: 7
             }]
         },
+
         options: {
             responsive: true,
             maintainAspectRatio: false,
-            cutout: window.innerWidth <= 760 ? "56%" : "62%",
-            layout: { padding: { left: 65, right: 65, top: 12, bottom: 12 } },
+
+            cutout: window.innerWidth <= 760
+                ? "56%"
+                : "62%",
+
+            layout: {
+                padding: {
+                    left: 65,
+                    right: 65,
+                    top: 12,
+                    bottom: 12
+                }
+            },
+
             plugins: {
                 legend: {
                     position: "bottom",
+
                     labels: {
                         color: "#cbd5e1",
-                        padding: window.innerWidth <= 760 ? 8 : 16,
-                        font: { size: window.innerWidth <= 760 ? 9 : 12 },
+
+                        padding: window.innerWidth <= 760
+                            ? 8
+                            : 16,
+
+                        font: {
+                            size: window.innerWidth <= 760
+                                ? 9
+                                : 12
+                        },
+
                         usePointStyle: true,
                         pointStyle: "circle"
                     }
                 },
+
                 tooltip: {
                     callbacks: {
                         label: ctx => {
-                            const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
-                            const pct = total ? (ctx.raw / total) * 100 : 0;
+                            const total = ctx.dataset.data.reduce(
+                                (a, b) => a + b,
+                                0
+                            );
+
+                            const pct = total
+                                ? (ctx.raw / total) * 100
+                                : 0;
+
                             return `${ctx.label}: ${nf2.format(ctx.raw)} (${pct.toFixed(1)}%)`;
                         }
                     }
@@ -1205,15 +1485,22 @@ function renderCharts(rows) {
 
     rows.forEach(row => {
         const especie = row.especie || "SIN DATO";
-        mmaPorEspecie.set(especie, (mmaPorEspecie.get(especie) ?? 0) + row.mma);
+
+        mmaPorEspecie.set(
+            especie,
+            (mmaPorEspecie.get(especie) ?? 0) + row.mma
+        );
     });
 
-    const byEspecie = [...mmaPorEspecie.entries()].sort((a, b) => b[1] - a[1]);
+    const byEspecie = [...mmaPorEspecie.entries()]
+        .sort((a, b) => b[1] - a[1]);
 
     especieChart = new Chart($("especieChart"), {
         type: "bar",
+
         data: {
             labels: byEspecie.map(x => x[0]),
+
             datasets: [{
                 label: "MMA",
                 data: byEspecie.map(x => x[1]),
@@ -1222,13 +1509,12 @@ function renderCharts(rows) {
                 borderSkipped: false
             }]
         },
+
         options: {
             ...baseChartOptions,
+
             indexAxis: "y",
 
-            // Toda la franja horizontal de cada especie queda activa.
-            // Al pasar el mouse o tocar cualquier punto de esa fila,
-            // se muestra únicamente la especie correspondiente.
             interaction: {
                 mode: "index",
                 axis: "y",
@@ -1243,6 +1529,7 @@ function renderCharts(rows) {
 
             plugins: {
                 ...baseChartOptions.plugins,
+
                 tooltip: {
                     enabled: false
                 }
@@ -1259,6 +1546,7 @@ function renderCharts(rows) {
                     ...baseChartOptions.scales.y,
                     grace: "8%"
                 },
+
                 y: baseChartOptions.scales.x
             }
         }
@@ -1268,7 +1556,10 @@ function renderCharts(rows) {
 function renderAvanceCarga(rows) {
     const total = sum(rows, "total");
     const planta = sum(rows, "planta");
-    const porcentaje = total > 0 ? (planta / total) * 100 : 0;
+
+    const porcentaje = total > 0
+        ? (planta / total) * 100
+        : 0;
 
     $("avanceCargaValor").textContent =
         porcentaje.toFixed(1).replace(".", ",") + "%";
@@ -1287,7 +1578,9 @@ function renderTable(rows) {
     );
 
     $("tableCount").textContent =
-        `${sorted.length} ${sorted.length === 1 ? "registro" : "registros"}`;
+        `${sorted.length} ${
+            sorted.length === 1 ? "registro" : "registros"
+        }`;
 
     if (!sorted.length) {
         body.innerHTML = `
@@ -1297,19 +1590,37 @@ function renderTable(rows) {
                 </td>
             </tr>
         `;
+
         foot.innerHTML = "";
         return;
     }
 
     body.innerHTML = sorted.map(item => `
         <tr>
-            <td>${item.predio ? `<a href="#predioFilter" class="predio-link" data-predio="${escapeHtml(item.predio)}" aria-label="${escapeHtml('Filtrar por predio ' + item.predio)}">${escapeHtml(item.predio)}</a>` : ''}</td>
+            <td>
+                ${item.predio ? `
+                    <a
+                        href="#predioFilter"
+                        class="predio-link"
+                        data-predio="${escapeHtml(item.predio)}"
+                        aria-label="${escapeHtml(
+                            "Filtrar por predio " + item.predio
+                        )}">
+                        ${escapeHtml(item.predio)}
+                    </a>
+                ` : ""}
+            </td>
+
             <td>${escapeHtml(item.especie)}</td>
             <td class="num">${nf2.format(item.mma)}</td>
             <td class="num">${nf2.format(item.suelo)}</td>
             <td class="num">${nf2.format(item.pie)}</td>
             <td class="num">${nf2.format(item.planta)}</td>
-            <td class="num"><strong>${nf2.format(item.total)}</strong></td>
+
+            <td class="num">
+                <strong>${nf2.format(item.total)}</strong>
+            </td>
+
             <td class="num">${nf2.format(item.area)}</td>
         </tr>
     `).join("");
@@ -1329,6 +1640,7 @@ function renderTable(rows) {
 
 function renderAll() {
     refreshDependentFilters();
+
     const rows = activeRows();
 
     renderAvanceCarga(rows);
@@ -1338,9 +1650,11 @@ function renderAll() {
 
 function setStatus(type, message) {
     const status = $("status");
+
     status.classList.remove("ok", "error");
 
     if (type) status.classList.add(type);
+
     $("statusText").textContent = message;
 }
 
@@ -1379,7 +1693,9 @@ async function loadData() {
         const json = await response.json();
 
         if (!json || !Array.isArray(json.registros)) {
-            throw new Error("El JSON no contiene la propiedad registros[]");
+            throw new Error(
+                "El JSON no contiene la propiedad registros[]"
+            );
         }
 
         sourceData = json.registros
@@ -1394,22 +1710,121 @@ async function loadData() {
         renderAll();
 
     } catch (error) {
-        console.error("No fue posible cargar TableroPredio.json:", error);
+        console.error(
+            "No fue posible cargar TableroPredio.json:",
+            error
+        );
+
         sourceData = [];
+
         setStatus("error", "Error al cargar datos");
-        $("updatedAt").textContent = "Datos actualizados: —";
+
+        $("updatedAt").textContent =
+            "Datos actualizados: —";
+
         renderAll();
     }
 }
 
+// ============================================================
+// TABLA NUEVA: MCS_HA VACÍOS DESDE ARCGIS
+// ============================================================
+async function loadMissingMcs() {
+    try {
+        const response = await fetch(
+            "/api/arcgis",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.registros)) {
+            throw new Error("Formato inválido");
+        }
+
+        const rows = data.registros.filter(row =>
+            row.mcs_ha == null ||
+            (
+                typeof row.mcs_ha === "string" &&
+                row.mcs_ha.trim() === ""
+            )
+        );
+
+        rows.sort((a, b) =>
+            String(a.FARMGDB ?? "").localeCompare(
+                String(b.FARMGDB ?? ""),
+                "es"
+            ) ||
+
+            String(a.cmpt ?? "").localeCompare(
+                String(b.cmpt ?? ""),
+                "es",
+                { numeric: true }
+            ) ||
+
+            String(a.ESTADO ?? "").localeCompare(
+                String(b.ESTADO ?? ""),
+                "es"
+            )
+        );
+
+        $("missingCount").textContent =
+            `${rows.length} registros`;
+
+        $("missingBody").innerHTML = rows.length
+            ? rows.map(row => `
+                <tr>
+                    <td>${escapeHtml(row.FARMGDB ?? "")}</td>
+                    <td>${escapeHtml(row.cmpt ?? "")}</td>
+                    <td>${escapeHtml(row.ESTADO ?? "")}</td>
+                    <td aria-label="Vacío"></td>
+                </tr>
+            `).join("")
+            : `
+                <tr>
+                    <td colspan="4" class="empty">
+                        No hay registros con MCS_HA vacío.
+                    </td>
+                </tr>
+            `;
+
+    } catch {
+        $("missingCount").textContent =
+            "Error al cargar";
+
+        $("missingBody").innerHTML = `
+            <tr>
+                <td colspan="4" class="empty">
+                    No fue posible cargar ArcGIS.
+                    Verificar el Secret ARCGIS_API_URL
+                    y la ruta /api/arcgis del Worker.
+                </td>
+            </tr>
+        `;
+    }
+}
+
+// ============================================================
+// EVENTOS
+// ============================================================
 $("tableBody").addEventListener("click", event => {
     const enlace = event.target.closest("a.predio-link");
+
     if (!enlace) return;
 
     event.preventDefault();
+
     $("predioFilter").value = enlace.dataset.predio;
+
     renderAll();
-    $("predioFilter").focus({ preventScroll: true });
+
+    $("predioFilter").focus({
+        preventScroll: true
+    });
 });
 
 ["predioFilter", "especieFilter"].forEach(id => {
@@ -1419,10 +1834,17 @@ $("tableBody").addEventListener("click", event => {
 $("clearFilters").addEventListener("click", () => {
     $("predioFilter").value = "";
     $("especieFilter").value = "";
+
     renderAll();
 });
 
+// ============================================================
+// CARGA INICIAL Y ACTUALIZACIÓN CADA HORA
+// ============================================================
+loadMissingMcs();
 loadData();
+
+setInterval(loadMissingMcs, 60 * 60 * 1000);
 setInterval(loadData, 60 * 60 * 1000);
 </script>
 </body>
