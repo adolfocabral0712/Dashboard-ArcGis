@@ -1,154 +1,144 @@
+const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store, no-cache, must-revalidate",
+    "X-Content-Type-Options": "nosniff"
+};
+
+const json = (data, status = 200) =>
+    new Response(JSON.stringify(data), {
+        status,
+        headers
+    });
+
+const isEmpty = value =>
+    value === null ||
+    value === undefined ||
+    (typeof value === "string" && value.trim() === "");
+
 export default {
     async fetch(request, env) {
-        const url = new URL(request.url);
+        const path = new URL(request.url).pathname;
 
         // =====================================================
-        // API PARA OBTENER EL JSON DESDE DROPBOX
+        // SERVIR EL DASHBOARD Y LOS ARCHIVOS ESTÁTICOS
         // =====================================================
-        if (url.pathname === "/api/datos") {
-            if (!env.DROPBOX_JSON_URL) {
-                return new Response(
-                    JSON.stringify({
-                        error: "Falta configurar DROPBOX_JSON_URL"
-                    }),
-                    {
-                        status: 500,
-                        headers: {
-                            "Content-Type": "application/json; charset=utf-8",
-                            "Cache-Control": "no-store"
-                        }
-                    }
-                );
-            }
+        if (path !== "/api/datos" && path !== "/api/arcgis") {
+            return env.ASSETS.fetch(request);
+        }
 
-            try {
-                const respuestaDropbox = await fetch(
-                    env.DROPBOX_JSON_URL.trim(),
-                    {
-                        method: "GET",
-                        redirect: "follow",
-                        headers: {
-                            "Accept": "application/json,text/plain,*/*",
-                            "User-Agent": "Cloudflare-Worker"
-                        }
-                    }
-                );
-
-                if (!respuestaDropbox.ok) {
-                    return new Response(
-                        JSON.stringify({
-                            error: "Dropbox respondió con error",
-                            status: respuestaDropbox.status,
-                            statusText: respuestaDropbox.statusText
-                        }),
-                        {
-                            status: 502,
-                            headers: {
-                                "Content-Type": "application/json; charset=utf-8",
-                                "Cache-Control": "no-store"
-                            }
-                        }
-                    );
-                }
-
-                const texto = await respuestaDropbox.text();
-
-                // =====================================================
-                // CONVERTIR RESPUESTA DE DROPBOX A JSON
-                // =====================================================
-                let datos;
-
-                try {
-                    datos = JSON.parse(texto);
-                } catch {
-                    return new Response(
-                        JSON.stringify({
-                            error: "Dropbox no devolvió un JSON válido",
-                            respuestaInicial: texto.slice(0, 200)
-                        }),
-                        {
-                            status: 502,
-                            headers: {
-                                "Content-Type": "application/json; charset=utf-8",
-                                "Cache-Control": "no-store"
-                            }
-                        }
-                    );
-                }
-
-                // =====================================================
-                // VALIDAR NUEVA ESTRUCTURA DEL JSON
-                //
-                // {
-                //   "actualizado": "...",
-                //   "cantidadRegistros": 11,
-                //   "registros": [...]
-                // }
-                // =====================================================
-                if (
-                    !datos ||
-                    typeof datos !== "object" ||
-                    Array.isArray(datos) ||
-                    !Array.isArray(datos.registros)
-                ) {
-                    return new Response(
-                        JSON.stringify({
-                            error: "El archivo JSON no contiene la estructura esperada",
-                            estructuraEsperada: {
-                                actualizado: "fecha/hora",
-                                cantidadRegistros: "número",
-                                registros: []
-                            }
-                        }),
-                        {
-                            status: 502,
-                            headers: {
-                                "Content-Type": "application/json; charset=utf-8",
-                                "Cache-Control": "no-store"
-                            }
-                        }
-                    );
-                }
-
-                // =====================================================
-                // DEVOLVER EL JSON COMPLETO AL DASHBOARD
-                // =====================================================
-                return new Response(
-                    JSON.stringify(datos),
-                    {
-                        status: 200,
-                        headers: {
-                            "Content-Type": "application/json; charset=utf-8",
-                            "Cache-Control": "no-store, no-cache, must-revalidate",
-                            "Pragma": "no-cache",
-                            "Expires": "0",
-                            "X-Content-Type-Options": "nosniff"
-                        }
-                    }
-                );
-
-            } catch (error) {
-                return new Response(
-                    JSON.stringify({
-                        error: "No fue posible obtener los datos desde Dropbox",
-                        detalle: error instanceof Error
-                            ? error.message
-                            : String(error)
-                    }),
-                    {
-                        status: 500,
-                        headers: {
-                            "Content-Type": "application/json; charset=utf-8",
-                            "Cache-Control": "no-store"
-                        }
-                    }
-                );
-            }
+        if (request.method !== "GET") {
+            return json({
+                error: "Método no permitido"
+            }, 405);
         }
 
         // =====================================================
-        // SERVIR EL DASHBOARD
+        // SELECCIONAR EL SECRET SEGÚN LA RUTA
+        //
+        // /api/datos  -> DROPBOX_JSON_URL
+        // /api/arcgis -> ARCGIS_API_URL
         // =====================================================
-        return env.ASSETS.fetch(request);
+        const arcgis = path === "/api/arcgis";
+
+        const secret = arcgis
+            ? "ARCGIS_API_URL"
+            : "DROPBOX_JSON_URL";
+
+        if (!env[secret]?.trim()) {
+            return json({
+                error: `Falta configurar ${secret}`
+            }, 500);
+        }
+
+        try {
+            const upstream = await fetch(
+                env[secret].trim(),
+                {
+                    method: "GET",
+                    redirect: "follow",
+                    headers: {
+                        Accept: "application/json,text/plain,*/*"
+                    },
+                    signal: AbortSignal.timeout(60000)
+                }
+            );
+
+            if (!upstream.ok) {
+                return json({
+                    error: "El origen respondió con error",
+                    status: upstream.status
+                }, 502);
+            }
+
+            let data;
+
+            try {
+                data = await upstream.json();
+            } catch {
+                return json({
+                    error: "El origen no devolvió un JSON válido"
+                }, 502);
+            }
+
+            // =====================================================
+            // DATOS DEL TABLERO ACTUAL DESDE DROPBOX
+            // =====================================================
+            if (!arcgis) {
+                if (!data || !Array.isArray(data.registros)) {
+                    return json({
+                        error: "El archivo JSON no contiene registros[]"
+                    }, 502);
+                }
+
+                return json(data);
+            }
+
+            // =====================================================
+            // VALIDAR RESPUESTA DE ARCGIS
+            // =====================================================
+            if (
+                !data ||
+                !Array.isArray(data.body) ||
+                data.body.some(row =>
+                    !row ||
+                    typeof row !== "object" ||
+                    !("mcs_ha" in row)
+                )
+            ) {
+                return json({
+                    error: "ArcGIS no contiene la estructura body[] con mcs_ha esperada"
+                }, 502);
+            }
+
+            // =====================================================
+            // SOLO LOS REGISTROS CON MCS_HA VACÍO
+            //
+            // Se incluyen:
+            // null, undefined, "" y espacios.
+            //
+            // No se incluyen:
+            // 0 ni "0".
+            // =====================================================
+            const registros = data.body
+                .filter(row => isEmpty(row.mcs_ha))
+                .map(row => ({
+                    FARMGDB: row.FARMGDB ?? "",
+                    cmpt: row.cmpt ?? "",
+                    ESTADO: row.ESTADO ?? "",
+                    mcs_ha: null
+                }));
+
+            return json({
+                actualizado: new Date().toISOString(),
+                cantidadRegistros: registros.length,
+                registros
+            });
+
+        } catch {
+            // No devolver el enlace secreto en los errores.
+            return json({
+                error: "No fue posible obtener los datos del origen"
+            }, 502);
+        }
     }
 };
